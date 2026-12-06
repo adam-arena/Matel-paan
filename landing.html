@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matel Paan — Apne Business Ka Smart Khata Book &amp; Hisaab-Kitaab App</title>
+  <meta name="description" content="Matel Paan is India's 100% free, safe, and easy Digital Khata Book app for shopkeepers and Vyaparis. Manage Udhaar-Jama, send WhatsApp payment reminders, and get auto cloud backup." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#065f46',
+            emeraldMain: '#10b981',
+            amberCta: '#f59e0b',
+            amberHover: '#d97706',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Font Awesome for crisp UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden pb-20 sm:pb-0">
+
+  <!-- ========================================================= -->
+  <!-- STICKY NAVIGATION BAR                                     -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-book-open text-lg"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl text-emerald-900 tracking-tight block leading-none">Matel Paan</span>
+            <span class="text-[11px] font-semibold text-emerald-600 tracking-wider uppercase">Digital Khata Book</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+          <a href="#features" class="hover:text-emerald-700 transition-colors">Features</a>
+          <a href="#live-demo" class="hover:text-emerald-700 transition-colors">Live Demo</a>
+          <a href="#how-it-works" class="hover:text-emerald-700 transition-colors">How It Works</a>
+          <a href="#reviews" class="hover:text-emerald-700 transition-colors">Reviews</a>
+          <a href="#faq" class="hover:text-emerald-700 transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="openDownloadModal()" class="hidden sm:inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer">
+            <i class="fa-solid fa-download"></i>
+            <span>Download App</span>
+          </button>
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition-colors">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#features" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Features</a>
+      <a href="#live-demo" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Live Demo</a>
+      <a href="#how-it-works" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">How It Works</a>
+      <a href="#reviews" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Reviews</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">FAQ</a>
+      <button onclick="toggleMobileMenu(); openDownloadModal();" class="w-full mt-2 flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm px-5 py-3 rounded-xl shadow">
+        <i class="fa-solid fa-download"></i>
+        <span>Download Matel Paan Free</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- AD SLOT 1 (Top Leaderboard - below navbar)                -->
+  <!-- ========================================================= -->
+  <div class="w-full bg-slate-100/80 border-b border-slate-200 py-3 px-2">
+    <div class="max-w-5xl mx-auto flex flex-col items-center">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">Advertisement</span>
+      <div class="w-full overflow-x-auto flex justify-center">
+        <div class="min-w-[728px] min-h-[90px] flex items-center justify-center rounded-lg bg-white/60 border border-slate-200/70">
+          <!-- AD SLOT 1 -->
+          <script>
+            atOptions = {
+              'key' : '163cb2f85591e751e06009fa90f6e9ce',
+              'format' : 'iframe',
+              'height' : 90,
+              'width' : 728,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/163cb2f85591e751e06009fa90f6e9ce"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- HERO SECTION                                              -->
+  <!-- ========================================================= -->
+  <section class="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white overflow-hidden">
+    <!-- Subtle decorative background circles -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-emerald-800/80 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
+            <i class="fa-solid fa-shield-halved text-amber-400"></i>
+            <span>Made for Indian Dukandars &amp; Vyaparis 🇮🇳</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-tight tracking-tight mb-5">
+            Apne Business Ka Smart Khata Book — <span class="text-amber-400">Matel Paan</span>
+          </h1>
+
+          <p class="text-emerald-100/90 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Ab kagaz ke register ki chinta chhodo! <strong>100% Free, Safe aur Easy</strong> app se apna rozana <strong>Udhaar-Jama</strong> aur <strong>Hisaab-Kitaab</strong> manage karein, aur WhatsApp par instant payment reminder bhejein.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+            <button onclick="openDownloadModal()" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base px-7 py-4 rounded-2xl shadow-xl shadow-amber-500/20 hover:-translate-y-0.5 transition-all cursor-pointer">
+              <i class="fa-brands fa-google-play text-xl"></i>
+              <div class="text-left leading-tight">
+                <span class="block text-[11px] font-bold uppercase tracking-wider opacity-80">Free Download</span>
+                <span>Get Matel Paan App</span>
+              </div>
+            </button>
+
+            <button onclick="openDownloadModal()" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-base px-7 py-4 rounded-2xl backdrop-blur-sm transition-all cursor-pointer">
+              <i class="fa-brands fa-android text-xl text-emerald-300"></i>
+              <div class="text-left leading-tight">
+                <span class="block text-[11px] font-medium uppercase tracking-wider text-emerald-200">Direct Install</span>
+                <span>Download APK (v2.4)</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs sm:text-sm font-medium text-emerald-100">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-emerald-400"></i>
+              <span>100% Safe &amp; Secure</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i>
+              <span>Auto Cloud Backup</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-indian-rupee-sign text-amber-400"></i>
+              <span>Free Forever</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right CSS Phone Mockup -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-[320px] bg-slate-900 rounded-[2.5rem] p-3 shadow-2xl border-4 border-slate-700/80 relative">
+            <!-- Phone Notch -->
+            <div class="w-28 h-5 bg-slate-900 rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-20"></div>
+
+            <!-- Phone Screen -->
+            <div class="bg-slate-50 rounded-[2rem] overflow-hidden text-slate-800">
+              <!-- App Top Bar -->
+              <div class="bg-emerald-800 text-white pt-8 pb-5 px-4">
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-600 flex items-center justify-center">
+                      <i class="fa-solid fa-book-open text-xs"></i>
+                    </div>
+                    <span class="font-display font-bold text-sm">Matel Paan</span>
+                  </div>
+                  <span class="text-[11px] bg-emerald-700 px-2.5 py-1 rounded-full font-semibold">
+                    <i class="fa-solid fa-cloud-check mr-1 text-emerald-300"></i>Synced
+                  </span>
+                </div>
+
+                <!-- Summary Card inside Phone -->
+                <div class="bg-white rounded-2xl p-3.5 text-slate-800 shadow-md grid grid-cols-2 divide-x divide-slate-100">
+                  <div class="pr-2 text-center">
+                    <p class="text-[11px] font-semibold text-slate-500">You Will Get (Udhaar)</p>
+                    <p class="font-display font-extrabold text-lg text-rose-600 mt-0.5">₹ 24,850</p>
+                  </div>
+                  <div class="pl-2 text-center">
+                    <p class="text-[11px] font-semibold text-slate-500">You Will Give (Jama)</p>
+                    <p class="font-display font-extrabold text-lg text-emerald-600 mt-0.5">₹ 6,200</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Customer List inside Phone -->
+              <div class="p-4 space-y-2.5">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider px-1">
+                  <span>Recent Customers</span>
+                  <span>Balance</span>
+                </div>
+
+                <!-- Customer Row 1 -->
+                <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center">RK</div>
+                    <div>
+                      <p class="font-bold text-xs text-slate-800">Ramesh Kirana</p>
+                      <p class="text-[10px] text-slate-400">Today, 10:15 AM</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-bold text-xs text-rose-600">₹ 4,500</p>
+                    <p class="text-[10px] text-slate-400">Udhaar</p>
+                  </div>
+                </div>
+
+                <!-- Customer Row 2 -->
+                <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center">SP</div>
+                    <div>
+                      <p class="font-bold text-xs text-slate-800">Suresh Paan Bhandar</p>
+                      <p class="text-[10px] text-slate-400">Yesterday</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-bold text-xs text-emerald-600">₹ 1,250</p>
+                    <p class="text-[10px] text-slate-400">Jama</p>
+                  </div>
+                </div>
+
+                <!-- Customer Row 3 -->
+                <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-800 font-bold text-xs flex items-center justify-center">AT</div>
+                    <div>
+                      <p class="font-bold text-xs text-slate-800">Anil Traders</p>
+                      <p class="text-[10px] text-slate-400">2 days ago</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-bold text-xs text-rose-600">₹ 8,900</p>
+                    <p class="text-[10px] text-slate-400">Udhaar</p>
+                  </div>
+                </div>
+
+                <!-- Bottom Action Button in Phone -->
+                <div class="pt-2">
+                  <a href="#live-demo" class="w-full flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 rounded-xl transition-colors">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Try Live Khata Demo</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- AD SLOT 2 (Below Hero Section - Native Banner)            -->
+  <!-- ========================================================= -->
+  <div class="w-full bg-white border-b border-slate-200 py-5 px-4">
+    <div class="max-w-5xl mx-auto flex flex-col items-center">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">Advertisement</span>
+      <div class="w-full overflow-x-auto flex justify-center">
+        <!-- AD SLOT 2 -->
+        <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/7f773e61a17ed22198c622999bc0f8c9"></script>
+        <div id="container-7f773e61a17ed22198c622999bc0f8c9"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- STATS BAR                                                 -->
+  <!-- ========================================================= -->
+  <section class="py-10 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div class="p-2">
+          <p class="font-display font-extrabold text-2xl sm:text-4xl text-emerald-800">50,000+</p>
+          <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Active Vyaparis</p>
+        </div>
+        <div class="p-2">
+          <p class="font-display font-extrabold text-2xl sm:text-4xl text-emerald-800">10 Lakh+</p>
+          <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Daily Entries</p>
+        </div>
+        <div class="p-2">
+          <p class="font-display font-extrabold text-2xl sm:text-4xl text-emerald-800">100%</p>
+          <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Cloud Backup Security</p>
+        </div>
+        <div class="p-2">
+          <p class="font-display font-extrabold text-2xl sm:text-4xl text-amber-500">4.8/5 <i class="fa-solid fa-star text-lg sm:text-2xl"></i></p>
+          <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Shopkeeper Rating</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- AD SLOT 3 (Between Stats Bar & Features)                  -->
+  <!-- ========================================================= -->
+  <div class="w-full py-4 px-2">
+    <div class="max-w-5xl mx-auto flex flex-col items-center">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">Advertisement</span>
+      <div class="w-full overflow-x-auto flex justify-center">
+        <div class="min-w-[728px] min-h-[90px] flex items-center justify-center rounded-lg bg-white border border-slate-200/70">
+          <!-- AD SLOT 3 -->
+          <script>
+            atOptions = {
+              'key' : '163cb2f85591e751e06009fa90f6e9ce',
+              'format' : 'iframe',
+              'height' : 90,
+              'width' : 728,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/163cb2f85591e751e06009fa90f6e9ce"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FEATURES GRID (6 Cards with Ad Slot 4 in between)         -->
+  <!-- ========================================================= -->
+  <section id="features" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-emerald-700 font-bold text-xs sm:text-sm uppercase tracking-widest">Powerful Features</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-4">
+          Har Dukaan Aur Business Ke Liye Perfect Khata Book
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Matel Paan aapko deta hai sabhi modern tools jisse aapka rozana hisaab-kitaab bilkul aasaan aur error-free ban jata hai.
+        </p>
+      </div>
+
+      <!-- Features Row 1 (Cards 1-3) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 hover:border-emerald-300 hover:shadow-lg transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-5">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">Instant Udhaar &amp; Jama Entry</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Sirf 2 second mein kisi bhi grahak ka Udhaar (You Gave) ya Jama (You Got) record karein. Automatic total calculation bina kisi galti ke.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 hover:border-emerald-300 hover:shadow-lg transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center text-2xl mb-5">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">Auto WhatsApp &amp; SMS Reminders</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Time par payment vasooli ke liye grahako ko ek click mein WhatsApp aur SMS payment reminder bhejein aur 3x tez recovery paayein.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 hover:border-emerald-300 hover:shadow-lg transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-5">
+            <i class="fa-solid fa-file-pdf"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">One-Click PDF &amp; Excel Reports</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Apne grahak ka poora khata statement ya monthly business hisaab PDF aur Excel format mein download karein aur share karein.
+          </p>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- AD SLOT 4 (Inside Features Section - between row 1 & 2)   -->
+      <!-- ========================================================= -->
+      <div class="my-10 flex flex-col items-center">
+        <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">Advertisement</span>
+        <div class="w-full overflow-x-auto flex justify-center">
+          <div class="min-w-[728px] min-h-[90px] flex items-center justify-center rounded-lg bg-slate-50 border border-slate-200/70">
+            <!-- AD SLOT 4 -->
+            <script>
+              atOptions = {
+                'key' : '163cb2f85591e751e06009fa90f6e9ce',
+                'format' : 'iframe',
+                'height' : 90,
+                'width' : 728,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/163cb2f85591e751e06009fa90f6e9ce"></script>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Row 2 (Cards 4-6) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Feature 4 -->
+        <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 hover:border-emerald-300 hover:shadow-lg transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-5">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">100% Safe Auto Cloud Backup</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Phone kho jaye ya kharab ho jaye, aapka hisaab hamesha safe rahega. Naye phone mein mobile number se login karke poora data wapas paayein.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 hover:border-emerald-300 hover:shadow-lg transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mb-5">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">Multi-Staff &amp; Multi-Shop Support</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Ek hi Matel Paan app mein apni alag-alag dukaano ka khata manage karein aur staff ko entry karne ka safe access dein.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 hover:border-emerald-300 hover:shadow-lg transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl mb-5">
+            <i class="fa-solid fa-wifi"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">Works Offline &amp; Online</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Internet nahi hai? Koi baat nahi! Offline mein bhi entry karein, aur internet aate hi aapka data automatically cloud par sync ho jayega.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- AD SLOT 5 (Above Interactive Khata Demo)                  -->
+  <!-- ========================================================= -->
+  <div class="w-full py-4 px-2 bg-slate-50">
+    <div class="max-w-5xl mx-auto flex flex-col items-center">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">Advertisement</span>
+      <div class="w-full overflow-x-auto flex justify-center">
+        <div class="min-w-[728px] min-h-[90px] flex items-center justify-center rounded-lg bg-white border border-slate-200/70">
+          <!-- AD SLOT 5 -->
+          <script>
+            atOptions = {
+              'key' : '163cb2f85591e751e06009fa90f6e9ce',
+              'format' : 'iframe',
+              'height' : 90,
+              'width' : 728,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/163cb2f85591e751e06009fa90f6e9ce"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE MINI KHATA DEMO                               -->
+  <!-- ========================================================= -->
+  <section id="live-demo" class="py-16 sm:py-20 bg-slate-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-emerald-700 font-bold text-xs sm:text-sm uppercase tracking-widest">Interactive Live Demo</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-3">
+          Matel Paan Khata Abhi Try Karein
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Niche kisi bhi dummy customer ka naam aur amount (₹) daalkar dekhein ki Matel Paan kitni tezi se Udhaar-Jama calculate karta hai.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <!-- Demo Header & Live Balance Summary -->
+        <div class="bg-gradient-to-r from-emerald-900 to-emerald-700 p-6 sm:p-8 text-white">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+              <p class="text-xs font-semibold text-emerald-100 uppercase tracking-wider">Total Udhaar (You Gave)</p>
+              <p id="demoTotalUdhaar" class="font-display font-extrabold text-2xl sm:text-3xl text-rose-300 mt-1">₹ 0</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+              <p class="text-xs font-semibold text-emerald-100 uppercase tracking-wider">Total Jama (You Got)</p>
+              <p id="demoTotalJama" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-300 mt-1">₹ 0</p>
+            </div>
+            <div class="bg-amber-500/20 backdrop-blur-sm rounded-2xl p-4 border border-amber-400/40">
+              <p class="text-xs font-semibold text-amber-200 uppercase tracking-wider">Net Balance</p>
+              <p id="demoNetBalance" class="font-display font-extrabold text-2xl sm:text-3xl text-amber-300 mt-1">₹ 0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Form & Ledger -->
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Add Entry Form -->
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="font-display font-bold text-lg text-slate-900">Nayi Entry Jodein</h3>
+
+            <div>
+              <label for="customerName" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Customer Name</label>
+              <input id="customerName" type="text" placeholder="e.g. Rajesh General Store" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none text-sm transition-all" />
+            </div>
+
+            <div>
+              <label for="entryAmount" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Amount (₹ INR)</label>
+              <input id="entryAmount" type="number" min="1" placeholder="e.g. 500" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none text-sm transition-all" />
+            </div>
+
+            <div>
+              <label for="entryNote" class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Item / Note (Optional)</label>
+              <input id="entryNote" type="text" placeholder="e.g. Paan Masala &amp; Cold Drink" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none text-sm transition-all" />
+            </div>
+
+            <!-- Inline Error Message Box (No alert()) -->
+            <p id="demoError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-lg"></p>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <button onclick="addKhataEntry('udhaar')" class="flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md transition-all cursor-pointer">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span>Udhaar (Gave)</span>
+              </button>
+              <button onclick="addKhataEntry('jama')" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md transition-all cursor-pointer">
+                <i class="fa-solid fa-arrow-down-left"></i>
+                <span>Jama (Got)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Ledger List -->
+          <div class="lg:col-span-7 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-lg text-slate-900">Recent Khata Entries</h3>
+              <button onclick="resetDemoEntries()" class="text-xs font-semibold text-slate-500 hover:text-emerald-700 transition-colors cursor-pointer">
+                <i class="fa-solid fa-rotate-right mr-1"></i>Reset Demo
+              </button>
+            </div>
+
+            <div id="khataList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+              <!-- Populated dynamically by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- AD SLOT 6 (Below Interactive Khata Demo)                  -->
+  <!-- ========================================================= -->
+  <div class="w-full py-4 px-2 bg-slate-50">
+    <div class="max-w-5xl mx-auto flex flex-col items-center">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">Advertisement</span>
+      <div class="w-full overflow-x-auto flex justify-center">
+        <div class="min-w-[728px] min-h-[90px] flex items-center justify-center rounded-lg bg-white border border-slate-200/70">
+          <!-- AD SLOT 6 -->
+          <script>
+            atOptions = {
+              'key' : '163cb2f85591e751e06009fa90f6e9ce',
+              'format' : 'iframe',
+              'height' : 90,
+              'width' : 728,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/163cb2f85591e751e06009fa90f6e9ce"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- HOW IT WORKS (3 STEPS)                                    -->
+  <!-- ========================================================= -->
+  <section id="how-it-works" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-emerald-700 font-bold text-xs sm:text-sm uppercase tracking-widest">Simple 3-Step Setup</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-3">
+          Matel Paan Kaise Use Karein?
+        </h2>
+        <p class="text-slate-600 text-base">
+          Sirf 1 minute mein apna digital Khata Book shuru karein — koi technical knowledge ki zaroorat nahi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="relative bg-slate-50 rounded-3xl p-8 border border-slate-200/80 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-800 text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-5 shadow-md">1</div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Download Matel Paan</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            App download karein aur apne mobile number se OTP verify karke apni dukaan ka naam enter karein.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative bg-slate-50 rounded-3xl p-8 border border-slate-200/80 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-800 text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-5 shadow-md">2</div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Add Customers</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Apne phone contacts se ya naya naam daalkar turant customers aur suppliers ko add karein.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative bg-slate-50 rounded-3xl p-8 border border-slate-200/80 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-5 shadow-md">3</div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Track Hisaab &amp; Send Reminders</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Udhaar-Jama entry karein aur WhatsApp/SMS reminder bhejkar samay par payment paayein.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- AD SLOT 7 (Between How It Works & Testimonials)           -->
+  <!-- ========================================================= -->
+  <div class="w-full py-4 px-2 bg-slate-50">
+    <div class="max-w-5xl mx-auto flex flex-col items-center">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">Advertisement</span>
+      <div class="w-full overflow-x-auto flex justify-center">
+        <div class="min-w-[728px] min-h-[90px] flex items-center justify-center rounded-lg bg-white border border-slate-200/70">
+          <!-- AD SLOT 7 -->
+          <script>
+            atOptions = {
+              'key' : '163cb2f85591e751e06009fa90f6e9ce',
+              'format' : 'iframe',
+              'height' : 90,
+              'width' : 728,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/163cb2f85591e751e06009fa90f6e9ce"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CUSTOMER TESTIMONIALS                                     -->
+  <!-- ========================================================= -->
+  <section id="reviews" class="py-16 sm:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-emerald-700 font-bold text-xs sm:text-sm uppercase tracking-widest">Trusted by Vyaparis</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-3">
+          Bharat Ke Dukandar Kya Kehte Hain?
+        </h2>
+        <p class="text-slate-600 text-base">
+          50,000+ se zyada shopkeepers apna rozana hisaab-kitaab Matel Paan par bharose ke saath manage kar rahe hain.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Review 1 -->
+        <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-400 text-sm mb-4 gap-1">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-slate-700 text-sm leading-relaxed mb-6">
+              "Pehle meri paan aur general store mein chhote-chhote udhaar bhool jata tha. Matel Paan use karne ke baad ek-ek rupaye ka hisaab pakka rehta hai aur WhatsApp reminder se payment time par aa jati hai!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center">MP</div>
+            <div>
+              <p class="font-bold text-sm text-slate-900">Mahesh Patel</p>
+              <p class="text-xs text-slate-500">Paan &amp; General Store, Surat</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-400 text-sm mb-4 gap-1">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-slate-700 text-sm leading-relaxed mb-6">
+              "Meri Kirana dukaan mein roz 100+ entries hoti hain. Matel Paan bahut fast hai aur bina internet ke bhi chalta hai. Mera purana phone kharab ho gaya tha par cloud backup se poora khata wapas mil gaya."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center">RG</div>
+            <div>
+              <p class="font-bold text-sm text-slate-900">Rameshwar Gupta</p>
+              <p class="text-xs text-slate-500">Shree Ganesh Kirana, Indore</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-400 text-sm mb-4 gap-1">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <p class="text-slate-700 text-sm leading-relaxed mb-6">
+              "Hardware business mein bade bills aur party ledger manage karna mushkil tha. Ab one-click PDF report bhej deta hoon, grahak ko bhi bharosa rehta hai aur hisaab bilkul clear hai."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-11 h-11 rounded-full bg-blue-100 text-blue-800 font-bold flex items-center justify-center">VK</div>
+            <div>
+              <p class="font-bold text-sm text-slate-900">Vikram Kulkarni</p>
+              <p class="text-xs text-slate-500">Kulkarni Hardware &amp; Paints, Pune</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- AD SLOT 8 (Between Testimonials & FAQ)                    -->
+  <!-- ========================================================= -->
+  <div class="w-full py-4 px-2 bg-white">
+    <div class="max-w-5xl mx-auto flex flex-col items-center">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">Advertisement</span>
+      <div class="w-full overflow-x-auto flex justify-center">
+        <div class="min-w-[728px] min-h-[90px] flex items-center justify-center rounded-lg bg-slate-50 border border-slate-200/70">
+          <!-- AD SLOT 8 -->
+          <script>
+            atOptions = {
+              'key' : '163cb2f85591e751e06009fa90f6e9ce',
+              'format' : 'iframe',
+              'height' : 90,
+              'width' : 728,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/163cb2f85591e751e06009fa90f6e9ce"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FAQ ACCORDION                                             -->
+  <!-- ========================================================= -->
+  <section id="faq" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-emerald-700 font-bold text-xs sm:text-sm uppercase tracking-widest">Aksar Puche Jaane Wale Sawaal</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-3.5" id="faqContainer">
+        <!-- FAQ 1 -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(0)" class="w-full flex items-center justify-between p-5 text-left bg-slate-50 hover:bg-emerald-50/60 transition-colors cursor-pointer">
+            <span class="font-display font-bold text-slate-900 text-sm sm:text-base">Kya Matel Paan app bilkul free hai?</span>
+            <i id="faqIcon-0" class="fa-solid fa-chevron-down text-emerald-700 transition-transform duration-200"></i>
+          </button>
+          <div id="faqAnswer-0" class="hidden px-5 pb-5 pt-2 text-sm text-slate-600 leading-relaxed bg-white">
+            Haan! Matel Paan 100% free hai. Aap bina kisi monthly charge ke unlimited customers add kar sakte hain aur unlimited Udhaar-Jama entries kar sakte hain.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(1)" class="w-full flex items-center justify-between p-5 text-left bg-slate-50 hover:bg-emerald-50/60 transition-colors cursor-pointer">
+            <span class="font-display font-bold text-slate-900 text-sm sm:text-base">Agar mera phone kho jaye ya kharab ho jaye, toh mera data safe rahega?</span>
+            <i id="faqIcon-1" class="fa-solid fa-chevron-down text-emerald-700 transition-transform duration-200"></i>
+          </button>
+          <div id="faqAnswer-1" class="hidden px-5 pb-5 pt-2 text-sm text-slate-600 leading-relaxed bg-white">
+            Bilkul! Matel Paan mein 100% Automatic Cloud Backup milta hai. Jab bhi aap naye phone mein apne registered mobile number se login karenge, aapka poora khata turant restore ho jayega.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(2)" class="w-full flex items-center justify-between p-5 text-left bg-slate-50 hover:bg-emerald-50/60 transition-colors cursor-pointer">
+            <span class="font-display font-bold text-slate-900 text-sm sm:text-base">Kya Matel Paan bina internet (Offline) bhi kaam karta hai?</span>
+            <i id="faqIcon-2" class="fa-solid fa-chevron-down text-emerald-700 transition-transform duration-200"></i>
+          </button>
+          <div id="faqAnswer-2" class="hidden px-5 pb-5 pt-2 text-sm text-slate-600 leading-relaxed bg-white">
+            Ji haan, aap bina internet ke bhi poori tarah se entries kar sakte hain. Jaise hi aapke phone mein internet on hoga, saara data automatically cloud par backup ho jayega.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(3)" class="w-full flex items-center justify-between p-5 text-left bg-slate-50 hover:bg-emerald-50/60 transition-colors cursor-pointer">
+            <span class="font-display font-bold text-slate-900 text-sm sm:text-base">Customers ko WhatsApp ya SMS payment reminder kaise bhejein?</span>
+            <i id="faqIcon-3" class="fa-solid fa-chevron-down text-emerald-700 transition-transform duration-200"></i>
+          </button>
+          <div id="faqAnswer-3" class="hidden px-5 pb-5 pt-2 text-sm text-slate-600 leading-relaxed bg-white">
+            Kisi bhi customer ka khata open karein aur upar diye gaye "Send Reminder" button par tap karein. Aap ek click mein WhatsApp ya SMS ke zariye unka pending balance bhej sakte hain.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(4)" class="w-full flex items-center justify-between p-5 text-left bg-slate-50 hover:bg-emerald-50/60 transition-colors cursor-pointer">
+            <span class="font-display font-bold text-slate-900 text-sm sm:text-base">Kya main ek hi app mein apni 2 dukaano ka hisaab rakh sakta hoon?</span>
+            <i id="faqIcon-4" class="fa-solid fa-chevron-down text-emerald-700 transition-transform duration-200"></i>
+          </button>
+          <div id="faqAnswer-4" class="hidden px-5 pb-5 pt-2 text-sm text-slate-600 leading-relaxed bg-white">
+            Haan, Matel Paan mein Multi-Shop support hai. Aap ek hi account ke andar alag-alag business profiles bana sakte hain aur dono ka hisaab alag-alag manage kar sakte hain.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- AD SLOT 9 (Inside FAQ / Above Final CTA)                  -->
+  <!-- ========================================================= -->
+  <div class="w-full py-4 px-2 bg-white">
+    <div class="max-w-5xl mx-auto flex flex-col items-center">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">Advertisement</span>
+      <div class="w-full overflow-x-auto flex justify-center">
+        <div class="min-w-[728px] min-h-[90px] flex items-center justify-center rounded-lg bg-slate-50 border border-slate-200/70">
+          <!-- AD SLOT 9 -->
+          <script>
+            atOptions = {
+              'key' : '163cb2f85591e751e06009fa90f6e9ce',
+              'format' : 'iframe',
+              'height' : 90,
+              'width' : 728,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/163cb2f85591e751e06009fa90f6e9ce"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FINAL DOWNLOAD CTA SECTION                                -->
+  <!-- ========================================================= -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-50">
+    <div class="max-w-5xl mx-auto bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 rounded-[2rem] p-8 sm:p-14 text-center text-white shadow-2xl relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl mb-4">
+          Aaj Hi Apne Business Ko Digital Banayein!
+        </h2>
+        <p class="text-emerald-100 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+          Matel Paan download karein aur paayein 100% free, safe aur smart Khata Book — Bharat ke har Vyapari ka bharosemand saathi.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="openDownloadModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base px-8 py-4 rounded-2xl shadow-xl transition-all cursor-pointer">
+            <i class="fa-solid fa-download text-lg"></i>
+            <span>Download Matel Paan Free</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- AD SLOT 10 (Above Footer)                                 -->
+  <!-- ========================================================= -->
+  <div class="w-full py-5 px-2 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto flex flex-col items-center">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">Advertisement</span>
+      <div class="w-full overflow-x-auto flex justify-center">
+        <div class="min-w-[728px] min-h-[90px] flex items-center justify-center rounded-lg bg-white border border-slate-200/70">
+          <!-- AD SLOT 10 -->
+          <script>
+            atOptions = {
+              'key' : '163cb2f85591e751e06009fa90f6e9ce',
+              'format' : 'iframe',
+              'height' : 90,
+              'width' : 728,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/163cb2f85591e751e06009fa90f6e9ce"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
+  <footer class="bg-slate-900 text-slate-300 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <!-- Brand Info -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl text-white">Matel Paan</span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+            Matel Paan is a smart, 100% free Digital Khata Book &amp; Hisaab-Kitaab mobile application built for Indian shopkeepers, kirana stores, paan shops, and small businesses.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#features" class="hover:text-emerald-400 transition-colors">Features</a></li>
+            <li><a href="#live-demo" class="hover:text-emerald-400 transition-colors">Live Khata Demo</a></li>
+            <li><a href="#how-it-works" class="hover:text-emerald-400 transition-colors">How It Works</a></li>
+            <li><a href="#faq" class="hover:text-emerald-400 transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal Links -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Legal &amp; Support</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="openInfoModal('Privacy Policy', 'Matel Paan respects your privacy. All your Khata entries and customer records are encrypted and securely backed up to the cloud. We never sell your personal business data to third parties.')" class="hover:text-emerald-400 transition-colors cursor-pointer">Privacy Policy</button></li>
+            <li><button onclick="openInfoModal('Terms & Conditions', 'By using the Matel Paan application, you agree to maintain accurate business records. Matel Paan is provided free of charge for personal and commercial shopkeeper ledger management.')" class="hover:text-emerald-400 transition-colors cursor-pointer">Terms &amp; Conditions</button></li>
+            <li><button onclick="openInfoModal('Contact Support', 'Need help with Matel Paan? Email us at support@matelpaan.in or WhatsApp our Vyapari Helpdesk between 9 AM and 8 PM IST.')" class="hover:text-emerald-400 transition-colors cursor-pointer">Contact Support</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="currentYear">2026</span> Matel Paan. All rights reserved. Made with ❤️ in India.</p>
+        <div class="flex items-center gap-4">
+          <span>100% Safe &amp; Secure</span>
+          <span>•</span>
+          <span>Digital India Initiative</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- DISMISSIBLE STICKY BOTTOM DOWNLOAD BAR                    -->
+  <!-- ========================================================= -->
+  <div id="stickyBottomBar" class="fixed bottom-0 inset-x-0 z-30 bg-emerald-950/95 backdrop-blur-md border-t border-emerald-700/60 px-4 py-3 text-white shadow-2xl">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-book-open text-sm"></i>
+        </div>
+        <div class="truncate">
+          <p class="font-display font-bold text-sm leading-tight truncate">Matel Paan — Smart Khata Book</p>
+          <p class="text-[11px] text-emerald-200 truncate">100% Free • Auto Cloud Backup</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openDownloadModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition-colors cursor-pointer">
+          Download Free
+        </button>
+        <button onclick="dismissStickyBar()" aria-label="Close bar" class="p-2 text-emerald-300 hover:text-white transition-colors cursor-pointer">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DOWNLOAD APP MODAL (Replaces alert())                     -->
+  <!-- ========================================================= -->
+  <div id="downloadModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in">
+      <button onclick="closeDownloadModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-500 text-white flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <h3 class="font-display font-extrabold text-2xl text-slate-900 mb-2">Download Matel Paan</h3>
+        <p class="text-sm text-slate-600 mb-6">
+          Version 2.4 • 14.2 MB • Android 7.0+ <br />
+          100% Virus-Free &amp; Verified APK
+        </p>
+
+        <div class="space-y-3">
+          <button onclick="triggerDownloadFeedback(this)" class="w-full flex items-center justify-center gap-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 px-5 rounded-xl shadow-md transition-all cursor-pointer">
+            <i class="fa-brands fa-android text-xl"></i>
+            <span>Download Matel Paan APK</span>
+          </button>
+          <button onclick="triggerDownloadFeedback(this)" class="w-full flex items-center justify-center gap-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3.5 px-5 rounded-xl shadow-md transition-all cursor-pointer">
+            <i class="fa-brands fa-google-play text-lg"></i>
+            <span>Open on Google Play</span>
+          </button>
+        </div>
+
+        <p id="downloadStatusMsg" class="hidden mt-4 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          <i class="fa-solid fa-circle-check mr-1"></i> Your Matel Paan download is starting... Thank you for choosing Matel Paan!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- GENERIC INFO MODAL (Privacy / Terms / Support)            -->
+  <!-- ========================================================= -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+      <button onclick="closeInfoModal()" aria-label="Close Info Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 id="infoModalTitle" class="font-display font-extrabold text-xl text-slate-900 mb-3"></h3>
+      <p id="infoModalBody" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+      <button onclick="closeInfoModal()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm py-3 rounded-xl transition-colors cursor-pointer">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE JAVASCRIPT LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    // Set current year in footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Dismiss Sticky Bottom Bar
+    function dismissStickyBar() {
+      document.getElementById('stickyBottomBar').classList.add('hidden');
+    }
+
+    // Download Modal Controls
+    function openDownloadModal() {
+      document.getElementById('downloadStatusMsg').classList.add('hidden');
+      document.getElementById('downloadModal').classList.remove('hidden');
+    }
+
+    function closeDownloadModal() {
+      document.getElementById('downloadModal').classList.add('hidden');
+    }
+
+    function triggerDownloadFeedback() {
+      document.getElementById('downloadStatusMsg').classList.remove('hidden');
+    }
+
+    // Info Modal Controls
+    function openInfoModal(title, body) {
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalBody').textContent = body;
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoModal').classList.add('hidden');
+    }
+
+    // FAQ Accordion Logic
+    function toggleFaq(index) {
+      const answer = document.getElementById(`faqAnswer-${index}`);
+      const icon = document.getElementById(`faqIcon-${index}`);
+      const isHidden = answer.classList.contains('hidden');
+
+      if (isHidden) {
+        answer.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      } else {
+        answer.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    // =========================================================
+    // INTERACTIVE MINI KHATA DEMO LOGIC
+    // =========================================================
+    const defaultEntries = [
+      { id: 1, name: 'Ramesh Kirana Store', amount: 2500, type: 'udhaar', note: 'Monthly ration bill', time: 'Today, 10:30 AM' },
+      { id: 2, name: 'Suresh Paan Bhandar', amount: 1200, type: 'jama', note: 'Cash received', time: 'Today, 09:15 AM' },
+      { id: 3, name: 'Anil Cold Drinks', amount: 850, type: 'udhaar', note: '2 crates cold drink', time: 'Yesterday' }
+    ];
+
+    let khataEntries = [...defaultEntries];
+
+    function formatINR(num) {
+      return '₹ ' + Number(num).toLocaleString('en-IN');
+    }
+
+    function renderKhataDemo() {
+      const listEl = document.getElementById('khataList');
+      let totalUdhaar = 0;
+      let totalJama = 0;
+
+      khataEntries.forEach(item => {
+        if (item.type === 'udhaar') totalUdhaar += item.amount;
+        else totalJama += item.amount;
+      });
+
+      const netBalance = totalUdhaar - totalJama;
+
+      document.getElementById('demoTotalUdhaar').textContent = formatINR(totalUdhaar);
+      document.getElementById('demoTotalJama').textContent = formatINR(totalJama);
+
+      const netEl = document.getElementById('demoNetBalance');
+      if (netBalance >= 0) {
+        netEl.textContent = formatINR(netBalance) + ' (Lena)';
+      } else {
+        netEl.textContent = formatINR(Math.abs(netBalance)) + ' (Dena)';
+      }
+
+      if (khataEntries.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-10 bg-slate-50 rounded-2xl border border-dashed border-slate-300 text-slate-400 text-sm">
+            Abhi koi entry nahi hai. Left side se nayi entry jodein!
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = khataEntries.map(entry => {
+        const isUdhaar = entry.type === 'udhaar';
+        const badgeClass = isUdhaar
+          ? 'bg-rose-50 text-rose-700 border-rose-200'
+          : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        const amountClass = isUdhaar ? 'text-rose-600' : 'text-emerald-600';
+        const label = isUdhaar ? 'Udhaar (Gave)' : 'Jama (Got)';
+
+        return `
+          <div class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 hover:bg-white transition-colors">
+            <div class="min-w-0 pr-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <p class="font-bold text-sm text-slate-900 truncate">${escapeHtml(entry.name)}</p>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeClass}">${label}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5 truncate">${escapeHtml(entry.note || 'Khata entry')} • ${entry.time}</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-display font-extrabold text-base ${amountClass}">${formatINR(entry.amount)}</span>
+              <button onclick="deleteKhataEntry(${entry.id})" aria-label="Delete entry" class="text-slate-400 hover:text-rose-600 p-1 transition-colors cursor-pointer">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function addKhataEntry(type) {
+      const nameInput = document.getElementById('customerName');
+      const amountInput = document.getElementById('entryAmount');
+      const noteInput = document.getElementById('entryNote');
+      const errorEl = document.getElementById('demoError');
+
+      const name = nameInput.value.trim();
+      const amount = parseFloat(amountInput.value);
+      const note = noteInput.value.trim();
+
+      if (!name) {
+        errorEl.textContent = 'Kripya customer ka naam enter karein.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      if (isNaN(amount) || amount <= 0) {
+        errorEl.textContent = 'Kripya sahi amount (₹) enter karein.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      errorEl.classList.add('hidden');
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+      khataEntries.unshift({
+        id: Date.now(),
+        name,
+        amount,
+        type,
+        note: note || (type === 'udhaar' ? 'Udhaar diya' : 'Jama mila'),
+        time: `Today, ${timeStr}`
+      });
+
+      nameInput.value = '';
+      amountInput.value = '';
+      noteInput.value = '';
+      renderKhataDemo();
+    }
+
+    function deleteKhataEntry(id) {
+      khataEntries = khataEntries.filter(item => item.id !== id);
+      renderKhataDemo();
+    }
+
+    function resetDemoEntries() {
+      khataEntries = [...defaultEntries];
+      renderKhataDemo();
+    }
+
+    // Initialize Demo on load
+    renderKhataDemo();
+  </script>
+
+  <!-- ========================================================= -->
+  <!-- AD SLOT 11 (Global/Popup/Social Script 1)                 -->
+  <!-- ========================================================= -->
+  <!-- AD SLOT 11 -->
+  <script data-cfasync="false" src="https://abscloud.org/1/fa363483b92e26623e3cca245aad8900"></script>
+
+  <!-- ========================================================= -->
+  <!-- AD SLOT 12 (Global/Popup/Social Script 2)                 -->
+  <!-- ========================================================= -->
+  <!-- AD SLOT 12 -->
+  <script data-cfasync="false" src="https://bauval.org/14/749f3ab6714ced1ba527819dc1c838f5"></script>
+
+</body>
+</html>
